@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TR-104 | Mern Stack Training</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================
+       THEME & GLOBAL STYLES
+    ========================= */
+    :root {
+      --primary: #0b3d91;
+      --accent: #00a8e8;
+      --bg: #f5f7fa;
+      --white: #ffffff;
+      --dark: #1c1c1c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--dark);
+      scroll-behavior: smooth;
+      line-height: 1.6;
+    }
+
+    /* ========================
+       HEADER
+    ========================= */
+    header {
+      background: var(--white);
+      padding: 18px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: black;
+      letter-spacing: 0.5px;
+    }
+
+    nav a {
+      margin: 0 16px;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ========================
+       HERO SECTION
+    ========================= */
+    .hero {
+      background: silver;
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 60px;
+      gap: 40px;
+    }
+
+    .hero-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      margin-bottom: 20px;
+      color:black;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      max-width: 550px;
+      opacity: 0.9;
+      color:black;
+    }
+
+    .hero-img img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ========================
+       TASK CARDS
+    ========================= */
+    .section {
+      padding: 80px 60px;
+      background: var(--white);
+    }
+
+    .section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      color: var(--primary);
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .card {
+      background: var(--bg);
+      border-radius: 16px;
+      width: 300px;
+      text-align: center;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    /* ========================
+       UPLOAD SECTION (Glass Effect)
+    ========================= */
+    .upload-section {
+      background: darkgray;
+      padding: 100px 60px;
+      text-align: center;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.05);
+      z-index: 0;
+    }
+
+    .upload-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      color: black;
+    }
+
+    .upload-section p {
+      font-size: 17px;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+      opacity: 0.9;
+      color: black;
+    }
+
+    .upload-section a.button {
+      background: var(--white);
+      color: var(--primary);
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 10px;
+      display: inline-block;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
+    }
+
+    .upload-section a.button:hover {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    /* ========================
+       FOOTER
+    ========================= */
+    footer {
+      background: var(--dark);
+      color: #bbb;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    footer .social {
+      margin-top: 15px;
+    }
+
+    footer .social a {
+      margin: 0 10px;
+      color: #bbb;
+      font-size: 20px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer .social a:hover {
+      color: var(--accent);
+    }
+
+    /* ========================
+       RESPONSIVE DESIGN
+    ========================= */
+    @media(max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text h2 {
+        font-size: 38px;
+      }
+
+      .hero-img img {
+        max-width: 320px;
+      }
+
+      .cards {
+        gap: 25px;
+      }
+
+      .section, .upload-section {
+        padding: 60px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>TR-104 | GNDEC</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <!-- <a href="daily-task.html">Daily Task</a> -->
+      <a href="daily-diary.html">Daily Diary</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h2>Mern Stack Training</h2>
+      <p>Welcome to TR-104 — a professional training initiative by Sensation Software Solution.  
+      Master mern stack, creative problem-solving for the modern world.</p>
+    </div>
+    <div class="hero-img">
+      <img src="images/image1.jpeg" alt="Mern Stack Illustration">
+    </div>
+  </section>
+
+  <!-- TASK CARDS -->
+  <!-- <section class="section" id="tasks">
+    <h3>Program Highlights</h3>
+    <div class="cards">
+      <div class="card">
+        <img src="images/image10.jpeg" alt="Task 1">
+        <p>Interactive Problem Solving Sessions</p>
+      </div>
+      <div class="card">
+        <img src="images/image11.jpeg" alt="Task 2">
+        <p>Advanced Prompt Engineering Techniques</p>
+      </div>
+      <div class="card">
+        <img src="images/image12.jpeg" alt="Task 3">
+        <p>Collaborative AI and Team Projects</p>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- UPLOAD SECTION -->
+  <section class="upload-section" id="diary">
+    <h3>Explore & Upload</h3>
+    <p>Access your detailed daily tasks or upload your training diary PDFs below.</p>
+    <!-- <a href="daily-task.html" class="button">View Tasks</a> -->
+    <a href="daily-diary.html" class="button">Upload Diary</a>
+  </section>
+
+  <!-- FOOTER -->
+  <!-- <footer>
+    &copy; 2025 TR-103 | Guru Nanak Dev Engineering College. All rights reserved.
+    <div class="social">
+      <a href="#">🌐</a>
+      <a href="#">🔗</a>
+      <a href="#">📧</a>
+    </div>
+  </footer> -->
+
+</body>
+</html>

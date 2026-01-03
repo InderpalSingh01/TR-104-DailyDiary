@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Diary - TR-104 Mern Stack</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ---------- Color Palette ---------- */
+    :root {
+      --green-dark: #5c2d59;
+      --green: #a162a3;
+      --green-light: #e9f3e6;
+      --white: #ffffff;
+      --text-dark: #2a2a2a;
+      --gray: #666;
+    }
+
+    /* ---------- Global Styles ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #f0d8e8;
+    }
+
+    /* ---------- Hero Section ---------- */
+    .hero {
+      background: linear-gradient(120deg, var(--green-light), #f9fff4);
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: var(--green-dark);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--gray);
+      font-size: 1rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* ---------- Diary Section ---------- */
+    .upload-section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .upload-section h3 {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--green-dark);
+      margin-bottom: 40px;
+    }
+
+    .diary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .diary-entry {
+      background: white;
+      border-radius: 16px;
+      padding: 25px 20px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .diary-entry:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .diary-entry h4 {
+      font-size: 1.1rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .diary-entry a {
+      display: inline-block;
+      padding: 10px 18px;
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .diary-entry a:hover {
+      background: linear-gradient(135deg, #3f254a, #83548b);
+    }
+
+    /* ---------- Gallery Section ---------- */
+    .gallery {
+      padding: 60px 20px;
+      background-color: var(--green-light);
+      text-align: center;
+    }
+
+    .gallery h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--green-dark);
+      margin-bottom: 30px;
+    }
+
+    .gallery-images {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .gallery-images img {
+      width: 240px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-images img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--green-dark);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.4rem;
+      }
+      nav a {
+        margin: 0 8px;
+        font-size: 0.9rem;
+      }
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ---------- HEADER ---------- -->
+  <header>
+    <h1>TR-104 Mern Stack</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="daily-diary.html">Daily Diary</a>
+    </nav>
+  </header>
+
+  <!-- ---------- HERO ---------- -->
+  <div class="hero">
+    <h2>Upload Your Daily Diaries</h2>
+    <p>Reflect on your progress and document your mern stack journey through daily diary entries.</p>
+  </div>
+
+  <!-- ---------- DIARY UPLOAD SECTION ---------- -->
+  <section class="upload-section">
+    <h3>Daily Diary Entries</h3>
+    <div class="diary-grid">
+      <!-- Day 1–20 -->
+      <div class="diary-entry"><h4>Day 1</h4><a href="pdfs/Day  1.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 2</h4><a href="pdfs/Day  2.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 3</h4><a href="pdfs/Day  3.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 4</h4><a href="pdfs/Day  4.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 5</h4><a href="pdfs/Day  5.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 6</h4><a href="pdfs/Day  6.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 7</h4><a href="pdfs/Day  7.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 8</h4><a href="pdfs/Day  8.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 9</h4><a href="pdfs/Day  9.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 10</h4><a href="pdfs/Day  10.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 11</h4><a href="pdfs/Day  11.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 12</h4><a href="pdfs/Day  12.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 13</h4><a href="pdfs/Day  13.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 14</h4><a href="pdfs/Day  14.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 15</h4><a href="pdfs/Day  15.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 16</h4><a href="pdfs/Day  16.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 17</h4><a href="pdfs/Day  17.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 18</h4><a href="pdfs/Day  18.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 19</h4><a href="pdfs/Day  19.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 20</h4><a href="pdfs/Day  20.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 21</h4><a href="pdfs/Day 21.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 22</h4><a href="pdfs/Day 22.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 23</h4><a href="pdfs/Day 23.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 24</h4><a href="pdfs/Day 24.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 25</h4><a href="pdfs/Day 25.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 26</h4><a href="pdfs/Day 26.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 27</h4><a href="pdfs/Day 27.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 28</h4><a href="pdfs/Day 28.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 29</h4><a href="pdfs/Day 29.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 30</h4><a href="pdfs/Day 30.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 31</h4><a href="pdfs/Day 31.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 32</h4><a href="pdfs/Day 32.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 33</h4><a href="pdfs/Day 33.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 34</h4><a href="pdfs/Day 34.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 35</h4><a href="pdfs/Day 35.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 36</h4><a href="pdfs/Day 36.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 37</h4><a href="pdfs/Day 37.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 38</h4><a href="pdfs/Day 38.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 39</h4><a href="pdfs/Day 39.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 40</h4><a href="pdfs/Day 40.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 41</h4><a href="pdfs/Day 41.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 42</h4><a href="pdfs/Day 42.pdf" target="_blank">View PDF</a></div>  
+      <div class="diary-entry"><h4>Day 43</h4><a href="pdfs/Day 43.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 44</h4><a href="pdfs/Day 44.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 45</h4><a href="pdfs/Day 45.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 46</h4><a href="pdfs/Day 46.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 47</h4><a href="pdfs/Day 47.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 48</h4><a href="pdfs/Day 48.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 49</h4><a href="pdfs/Day 49.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 50</h4><a href="pdfs/Day 50.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 51</h4><a href="pdfs/Day 51.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 52</h4><a href="pdfs/Day 52.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 53</h4><a href="pdfs/Day 53.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 54</h4><a href="pdfs/Day 54.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 55</h4><a href="pdfs/Day 55.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 56</h4><a href="pdfs/Day 56.pdf" target="_blank">View PDF</a></div>  
+      <div class="diary-entry"><h4>Day 57</h4><a href="pdfs/Day 57.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 58</h4><a href="pdfs/Day 58.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 59</h4><a href="pdfs/Day 59.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 60</h4><a href="pdfs/Day 60.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 61</h4><a href="pdfs/Day 61.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 62</h4><a href="pdfs/Day 62.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 63</h4><a href="pdfs/Day 63.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 64</h4><a href="pdfs/Day 64.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 65</h4><a href="pdfs/Day 65.pdf" target="_blank">View PDF</a></div>  
+      <div class="diary-entry"><h4>Day 66</h4><a href="pdfs/Day 66.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 67</h4><a href="pdfs/Day 67.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 68</h4><a href="pdfs/Day 68.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 69</h4><a href="pdfs/Day 69.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 70</h4><a href="pdfs/Day 70.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 71</h4><a href="pdfs/Day 71.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 72</h4><a href="pdfs/Day 72.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 73</h4><a href="pdfs/Day 73.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 74</h4><a href="pdfs/Day 74.pdf" target="_blank">View PDF</a></div>
+      <div class="diary-entry"><h4>Day 75</h4><a href="pdfs/Day 75.pdf" target="_blank">View PDF</a></div>       
+
+    </div>
+  </section>
+
+  <!-- ---------- GALLERY SECTION ---------- -->
+  <!-- <section class="gallery">
+    <h3>Memories Captured</h3>
+    <div class="gallery-images">
+      <img src="images/image3.jpeg" alt="Memory 1"/>
+      <img src="images/image4.jpeg" alt="Memory 2"/>
+      <img src="images/image5.jpeg" alt="Memory 3"/>
+      <img src="images/image6.jpeg" alt="Memory 4"/>
+    </div>
+  </section> -->
+
+  <!-- ---------- FOOTER ---------- -->
+  <footer>
+    © 2025 TR-104 Mern Stack | Sensation Software Solution
+  </footer>
+
+</body>
+</html>
